@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GöyAlma Image</title>
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app" class="booting">
+  <header class="topbar">
+    <div class="brand">
+      <img src="logo.svg" alt="" class="brand-logo">
+      <div class="brand-text">
+        <div class="brand-name">GöyAlma <span>Image</span></div>
+        <div class="brand-sub">Mətndən şəkil · öz kompüterinizdə</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <div class="chip" id="deviceChip" title="Şəkillər bu kompüterdə, internetsiz çəkilir"><span class="dot"></span><span id="deviceText">Yoxlanılır…</span></div>
+      <button class="icon-btn" id="folderBtn" title="Şəkillər qovluğunu aç">
+        <svg viewBox="0 0 24 24"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6H9l2 2h8.5A1.5 1.5 0 0 1 21 9.5v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5z"/></svg>
+      </button>
+      <button class="icon-btn" id="aboutBtn" title="Haqqında">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.5"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="banner hidden" id="updateBanner">
+    <span id="updateText"></span>
+    <button class="link-btn" id="updateBtn">Yüklə</button>
+  </div>
+
+  <!-- ===================================================== setup -->
+  <main class="setup hidden" id="setupView">
+    <section class="setup-card">
+      <div class="setup-hero">
+        <img src="logo.svg" alt="" class="hero-logo">
+        <div>
+          <h1>GöyAlma Image-ə xoş gəlmisiniz</h1>
+          <p>İstədiyiniz şəkli ingilis dilində təsvir edin, proqram onu öz kompüterinizdə, internetsiz çəksin. İlk açılışda proqram
+            şəkil modelini özü yükləyir. Bu bir dəfə edilir, sonra hər şey oflayn işləyir.</p>
+        </div>
+      </div>
+      <div class="hw-grid" id="hwGrid"></div>
+      <div class="notice warn hidden" id="hwWarn"></div>
+      <div class="overall">
+        <div class="overall-head"><span id="overallLabel">Quraşdırmaya hazırdır</span><span id="overallPct">0%</span></div>
+        <div class="bar big"><div class="fill" id="overallFill"></div></div>
+        <div class="overall-sub" id="overallSub"></div>
+      </div>
+      <ol class="steps" id="steps"></ol>
+      <div class="notice error hidden" id="setupError"></div>
+      <div class="setup-actions">
+        <button class="btn ghost" id="logsBtn">Loqları aç</button>
+        <div class="spacer"></div>
+        <button class="btn ghost hidden" id="setupCancel">Dayandır</button>
+        <button class="btn primary" id="setupStart">Quraşdırmanı başlat</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== first image -->
+  <main class="setup hidden" id="welcomeView">
+    <section class="setup-card welcome-card">
+      <div class="welcome-grid">
+        <img id="welcomeImg" alt="İlk şəkil" class="welcome-img">
+        <div>
+          <h1>İlk şəkliniz hazırdır</h1>
+          <p id="welcomeLead"></p>
+          <div class="notice ok" id="welcomeRec"></div>
+          <p class="muted small">Rejimi istənilən vaxt sol paneldə dəyişə bilərsiniz. Hər rejimin yanında bu kompüterdə bir şəklin
+            təxminən nə qədər çəkəcəyi yazılır.</p>
+          <div class="setup-actions"><div class="spacer"></div><button class="btn primary large" id="welcomeGo">Başlayaq</button></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== studio -->
+  <main class="studio hidden" id="studioView">
+    <aside class="panel controls">
+      <label class="label" for="prompt">Şəkli təsvir edin</label>
+      <div class="prompt-wrap">
+        <textarea id="prompt" spellcheck="false" placeholder="Example: Winter evening on Baku boulevard, illuminated Maiden Tower, light snow, cinematic photo, warm lantern light"></textarea>
+        <div class="prompt-foot">
+          <button class="link-btn small" id="ideaBtn" title="Nümunə təsvir">Nümunə</button>
+          <button class="link-btn small" id="clearBtn">Təmizlə</button>
+          <div class="spacer"></div>
+          <span class="muted small" id="charCount">0</span>
+        </div>
+      </div>
+      <div class="notice lang"><b>Təsviri ingilis dilində yazın.</b> Şəkil modeli ingiliscəni başa düşür. Nə çox detal yazsanız, bir o qədər dəqiq alınar: nə, harada, hansı işıq, hansı üslub.</div>
+      <div class="notice warn small-notice hidden" id="langWarn">Təsvirdə Azərbaycan hərfləri var. Model onu düzgün başa düşməyə bilər — ingiliscə yazın.</div>
+
+      <div class="label">Ölçü</div>
+      <div class="aspects" id="aspects"></div>
+
+      <div class="label">Rejim</div>
+      <div class="modes" id="modes"></div>
+
+      <div class="row two">
+        <div>
+          <div class="label">Şəkil sayı</div>
+          <div class="stepper"><button class="btn small" id="countMinus">−</button><span id="countVal">1</span><button class="btn small" id="countPlus">+</button></div>
+        </div>
+        <div>
+          <div class="label" title="Eyni ədəd və eyni təsvir eyni şəkli verir">Toxum (seed)</div>
+          <div class="seed"><input id="seed" type="text" inputmode="numeric" placeholder="Təsadüfi"><button class="btn small ghost" id="seedRandom" title="Təsadüfi ədəd"><svg viewBox="0 0 24 24"><path d="M4 7h3.5c2 0 3.2 1 4.3 2.8l1.4 2.4c1.1 1.8 2.3 2.8 4.3 2.8H20M17 12l3 3-3 3M4 17h3.5c1.2 0 2.1-.4 2.8-1.1M13.7 8.1c.7-.7 1.6-1.1 2.8-1.1H20M17 4l3 3-3 3"/></svg></button></div>
+        </div>
+      </div>
+
+      <div class="spacer"></div>
+      <div class="go">
+        <div class="muted small" id="goHint"></div>
+        <button class="btn primary large" id="generateBtn">Şəkil çək</button>
+        <button class="btn large ghost hidden" id="cancelBtn">Dayandır</button>
+        <div class="muted small center">Qısayol: <span id="shortcut"></span></div>
+      </div>
+    </aside>
+
+    <section class="stage-col">
+      <div class="panel stage" id="stage">
+        <div class="stage-empty" id="stageEmpty">
+          <img src="logo.svg" alt="">
+          <div>Təsviri ingiliscə yazın və «Şəkil çək» düyməsini sıxın.</div>
+        </div>
+        <img class="stage-img hidden" id="stageImg" alt="">
+        <div class="stage-progress hidden" id="stageProgress">
+          <div class="sp-text"><span id="spStage">Hazırlanır…</span><span id="spEta"></span></div>
+          <div class="bar"><div class="fill" id="spFill"></div></div>
+        </div>
+        <div class="stage-error hidden" id="stageError"></div>
+      </div>
+      <div class="detail hidden" id="detail">
+        <div class="detail-text">
+          <div class="detail-prompt" id="detailPrompt"></div>
+          <div class="muted small" id="detailMeta"></div>
+        </div>
+        <div class="detail-actions">
+          <button class="btn small" id="dSave">Yadda saxla</button>
+          <button class="btn small ghost" id="dOpen">Aç</button>
+          <button class="btn small ghost" id="dReveal"></button>
+          <button class="btn small ghost" id="dReuse">Təsviri təkrarla</button>
+          <button class="btn small ghost danger" id="dDelete">Sil</button>
+        </div>
+      </div>
+      <div class="panel gallery-panel">
+        <div class="gallery-head"><span class="label">Şəkillərim</span><span class="muted small" id="galleryCount"></span></div>
+        <div class="gallery" id="gallery"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================================================== about -->
+  <div class="modal hidden" id="aboutModal">
+    <div class="modal-card">
+      <div class="setup-hero">
+        <img src="logo.svg" alt="" class="hero-logo">
+        <div>
+          <h1>GöyAlma Image <span class="muted" id="aboutVersion"></span></h1>
+          <p>Mətndən şəkil: öz kompüterinizdə, internetsiz, pulsuz. Hazırlayan: GöyAlma.</p>
+        </div>
+      </div>
+      <div class="about-body">
+        <p><b>Məxfilik.</b> Təsvirləriniz və şəkilləriniz heç yerə göndərilmir. Proqram internetə yalnız modeli yükləyəndə,
+          yeni versiyanı yoxlayanda və siz saytı açanda çıxır.</p>
+        <p><b>Kompüter.</b> <span id="aboutHw"></span></p>
+        <p><b>Şəkillər qovluğu.</b> <span id="aboutOut"></span></p>
+        <p><b>Lisenziyalar.</b> Şəkil modeli: Z-Image-Turbo (Tongyi-MAI, Apache 2.0), GGUF: leejet. Mətn kodlayıcısı: Qwen3-4B-Instruct-2507
+          (Qwen, Apache 2.0), GGUF: unsloth. Avtokodlayıcı: FLUX.1 VAE (Black Forest Labs, Apache 2.0). Mühərrik: stable-diffusion.cpp və
+          ggml (MIT). Proqramın kodu: MIT. Yaradılan şəkillərdən şəxsi və kommersiya məqsədilə istifadə edə bilərsiniz.</p>
+        <p><b>Məsuliyyətli istifadə.</b> Real insanların razılığı olmadan onların təsvirini yaratmayın; aldatma, saxtakarlıq və
+          başqasını təqlid etmək üçün istifadə etməyin.</p>
+      </div>
+      <div class="setup-actions">
+        <button class="btn ghost" id="aboutLogs">Loqları aç</button>
+        <button class="btn ghost" id="aboutSite">itsgoyalma.com</button>
+        <div class="spacer"></div>
+        <button class="btn primary" id="aboutClose">Bağla</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast"></div>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
