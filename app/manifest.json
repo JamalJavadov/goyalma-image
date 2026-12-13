@@ -1,0 +1,84 @@
+{
+  "name": "GöyAlma Image",
+  "version": "1.0.0",
+  "build": "2026-12-13",
+  "engine": {
+    "name": "stable-diffusion.cpp",
+    "commit": "786ac39b36526c7d1b880b4f5bb316d278dc7b75",
+    "release": "master-1239-786ac39"
+  },
+  "generation": {
+    "steps": 8,
+    "cfg_scale": 1.0,
+    "sample_method": "euler",
+    "max_prompt_chars": 4000
+  },
+  "packages": {
+    "full": {
+      "id": "zimage-turbo-q6",
+      "label": "Tam keyfiyyət",
+      "min_ram_gb": 15.0,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "leejet/Z-Image-Turbo-GGUF",
+          "rev": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085",
+          "path": "z_image_turbo-Q6_K.gguf",
+          "size": 5263239104,
+          "sha256": "319f627beac8059b7546f36a7b4d5097b7f4ee6a1fc37585d0f75ca1d12d01af"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "rev": "a06e946bb6b655725eafa393f4a9745d460374c9",
+          "path": "Qwen3-4B-Instruct-2507-Q6_K.gguf",
+          "size": 3306261600,
+          "sha256": "cd7b21b38b3e71400587c184b6a9b04d3beb4d13fdae6464d4075dee4f1bc5ad"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/z_image_turbo",
+          "rev": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+          "path": "split_files/vae/ae.safetensors",
+          "dest": "ae.safetensors",
+          "size": 335304388,
+          "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+        }
+      ]
+    },
+    "compact": {
+      "id": "zimage-turbo-q4",
+      "label": "Yüngül",
+      "min_ram_gb": 0,
+      "files": [
+        {
+          "role": "diffusion",
+          "repo": "leejet/Z-Image-Turbo-GGUF",
+          "rev": "c61c0e422dc8b541b7548cf33a4ef8302b0f8085",
+          "path": "z_image_turbo-Q4_K.gguf",
+          "size": 3864250304,
+          "sha256": "14b375ab4f226bc5378f68f37e899ef3c2242b8541e61e2bc1aff40976086fbd"
+        },
+        {
+          "role": "llm",
+          "repo": "unsloth/Qwen3-4B-Instruct-2507-GGUF",
+          "rev": "a06e946bb6b655725eafa393f4a9745d460374c9",
+          "path": "Qwen3-4B-Instruct-2507-Q4_K_M.gguf",
+          "size": 2497281120,
+          "sha256": "3605803b982cb64aead44f6c1b2ae36e3acdb41d8e46c8a94c6533bc4c67e597"
+        },
+        {
+          "role": "vae",
+          "repo": "Comfy-Org/z_image_turbo",
+          "rev": "6fc90a3b1b653e935a0d175e260736de25b84df5",
+          "path": "split_files/vae/ae.safetensors",
+          "dest": "ae.safetensors",
+          "size": 335304388,
+          "sha256": "afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38"
+        }
+      ]
+    }
+  },
+  "update_url": "https://www.itsgoyalma.com/downloads/goyalma-image/latest.json",
+  "website": "https://www.itsgoyalma.com"
+}

@@ -1,0 +1,20 @@
+GöyAlma Image — mətndən şəkil, öz kompüterinizdə
+GöyAlma tərəfindən hazırlanıb · www.itsgoyalma.com
+
+NECƏ İŞLƏYİR
+• İstədiyiniz şəkli ingilis dilində təsvir edirsiniz, proqram onu birbaşa sizin kompüterinizdə çəkir. Təsvirləriniz və şəkilləriniz heç bir serverə göndərilmir.
+• İlk açılışda proqram şəkil modelini özü yükləyir (kompüterin yaddaşına görə təxminən 6,7 və ya 8,9 GB). Bunun üçün bir dəfə internet lazımdır, sonra proqram internetsiz işləyir.
+• Ekran kartı (NVIDIA, AMD və ya Intel) varsa, proqram onu avtomatik istifadə edir. Yoxdursa, şəkil prosessorda (CPU) çəkilir: işləyir, amma bir şəkil bir neçə dəqiqə çəkə bilər.
+• Tövsiyə: 64-bit Windows 10/11, 16 GB RAM (ən azı 8 GB), ekran kartı, 12 GB boş disk yeri.
+
+İMZA HAQQINDA
+Bu quraşdırma faylı ödənişli rəqəmsal sertifikatla imzalanmayıb. Buna görə Windows «Windows protected your PC» xəbərdarlığı göstərə bilər. «More info» → «Run anyway» seçərək davam edin.
+
+LİSENZİYALAR
+• GöyAlma Image proqramı pulsuzdur, kodu MIT lisenziyası ilə açıqdır.
+• Şəkil modeli: Z-Image-Turbo (Tongyi-MAI), Apache 2.0. Mətn kodlayıcısı: Qwen3-4B-Instruct-2507 (Qwen), Apache 2.0. Avtokodlayıcı: FLUX.1 VAE (Black Forest Labs), Apache 2.0.
+• Mühərrik: stable-diffusion.cpp və ggml (MIT). Python Software Foundation License.
+• Yaratdığınız şəkillərdən şəxsi və kommersiya məqsədilə istifadə edə bilərsiniz.
+
+MƏSULİYYƏTLİ İSTİFADƏ
+Real insanların razılığı olmadan onların təsvirini yaratmayın. Proqramla yaradılan şəkillərdən aldatma, saxtakarlıq və ya başqasını təqlid etmək üçün istifadə etmək qadağandır.
