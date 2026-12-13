@@ -11,6 +11,8 @@ NSIS_SHARE="$(brew --prefix makensis)/share/nsis"
 (cd "$ROOT/vendor" && shasum -a 256 -c SHA256SUMS-engines >/dev/null) || { echo "engine archive checksum mismatch"; exit 1; }
 rm -rf "$STAGE"; mkdir -p "$STAGE"
 
+mkdir -p "$ROOT/build/art"
+rsvg-convert -w 2048 -h 2048 "$ROOT/app/ui/logo.svg" -o "$ROOT/build/art/logo-2048.png"  # brew install librsvg
 swift "$ROOT/build/make_art.swift" "$ROOT/build/art" >/dev/null
 "$ROOT/.build-venv/bin/python" - "$ROOT/build/art" "$STAGE" <<'PY'
 import sys

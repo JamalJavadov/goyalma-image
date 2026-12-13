@@ -60,7 +60,7 @@ göstərir. Antivirusu söndürməyə ehtiyac yoxdur:
 
 ## Qurmaq
 
-macOS-da (Apple Silicon), Xcode Command Line Tools, Homebrew `cmake` və `makensis`, `vendor/README.md`-dəki fayllarla:
+macOS-da (Apple Silicon), Xcode Command Line Tools, Homebrew `cmake`, `makensis` və `librsvg` (loqo `app/ui/logo.svg`-dən çəkilir), `vendor/README.md`-dəki fayllarla:
 
 ```bash
 python3 -m venv .build-venv && .build-venv/bin/pip install dmgbuild pillow

@@ -18,44 +18,20 @@ func shade(_ c: CGContext, _ shape: CGPath, _ colors: [UInt32], _ from: CGPoint,
     c.restoreGState()
 }
 
-/// The logo in a 1024 coordinate space (y up), same geometry as GöyAlmaStudio's mark.
-func drawLogo(_ c: CGContext, tile: Bool = true) {
-    if tile {
-        let t = CGPath(roundedRect: CGRect(x: 64, y: 64, width: 896, height: 896), cornerWidth: 208, cornerHeight: 208, transform: nil)
-        shade(c, t, [0x1D4299, 0x06164D, 0x0B1220], CGPoint(x: 185, y: 950), CGPoint(x: 830, y: 100))
-        c.addPath(t); c.setStrokeColor(rgb(0x5279C2, 0.55)); c.setLineWidth(5); c.strokePath()
+/// The logo in a 1024 coordinate space (y up). app/ui/logo.svg is the only source of the mark: the build renders it to
+/// <out-dir>/logo-2048.png (rsvg-convert) before this script runs, so the icon, installer art and the app's UI match.
+let logoImage: CGImage = {
+    let url = URL(fileURLWithPath: CommandLine.arguments[1]).appendingPathComponent("logo-2048.png")
+    guard let src = CGImageSourceCreateWithURL(url as CFURL, nil), let img = CGImageSourceCreateImageAtIndex(src, 0, nil) else {
+        fatalError("missing \(url.path): render app/ui/logo.svg first")
     }
-    let apple = CGMutablePath()
-    apple.move(to: CGPoint(x: 512, y: 670))
-    apple.addQuadCurve(to: CGPoint(x: 391, y: 697), control: CGPoint(x: 449, y: 697))
-    apple.addCurve(to: CGPoint(x: 268, y: 441), control1: CGPoint(x: 271, y: 697), control2: CGPoint(x: 217, y: 576))
-    apple.addCurve(to: CGPoint(x: 425, y: 241), control1: CGPoint(x: 310, y: 329), control2: CGPoint(x: 367, y: 241))
-    apple.addQuadCurve(to: CGPoint(x: 512, y: 259), control: CGPoint(x: 464, y: 241))
-    apple.addQuadCurve(to: CGPoint(x: 599, y: 241), control: CGPoint(x: 560, y: 241))
-    apple.addCurve(to: CGPoint(x: 756, y: 441), control1: CGPoint(x: 657, y: 241), control2: CGPoint(x: 714, y: 329))
-    apple.addCurve(to: CGPoint(x: 633, y: 697), control1: CGPoint(x: 807, y: 576), control2: CGPoint(x: 753, y: 697))
-    apple.addQuadCurve(to: CGPoint(x: 512, y: 670), control: CGPoint(x: 575, y: 697))
-    apple.closeSubpath()
-    shade(c, apple, [0x89BEFF, 0x347AFF, 0x1C4FD5], CGPoint(x: 367, y: 720), CGPoint(x: 654, y: 246))
-    let leaf = CGMutablePath()
-    leaf.move(to: CGPoint(x: 514, y: 716))
-    leaf.addQuadCurve(to: CGPoint(x: 664, y: 818), control: CGPoint(x: 540, y: 824))
-    leaf.addQuadCurve(to: CGPoint(x: 514, y: 716), control: CGPoint(x: 633, y: 706))
-    leaf.closeSubpath()
-    shade(c, leaf, [0xDCEAFF, 0x69A8FF], CGPoint(x: 621, y: 822), CGPoint(x: 536, y: 715))
-    // picture glyph: frame, sun, mountains (same geometry as app/ui/logo.svg)
-    c.setStrokeColor(rgb(0xF8FAFF)); c.setLineWidth(28)
-    c.addPath(CGPath(roundedRect: CGRect(x: 384, y: 372, width: 256, height: 200), cornerWidth: 34, cornerHeight: 34, transform: nil))
-    c.strokePath()
-    c.setFillColor(rgb(0xF8FAFF))
-    c.fillEllipse(in: CGRect(x: 551, y: 488, width: 48, height: 48))
-    let m = CGMutablePath()
-    m.move(to: CGPoint(x: 398, y: 400)); m.addLine(to: CGPoint(x: 470, y: 476))
-    m.addQuadCurve(to: CGPoint(x: 494, y: 476), control: CGPoint(x: 482, y: 488))
-    m.addLine(to: CGPoint(x: 540, y: 428)); m.addLine(to: CGPoint(x: 562, y: 450))
-    m.addQuadCurve(to: CGPoint(x: 586, y: 450), control: CGPoint(x: 574, y: 462))
-    m.addLine(to: CGPoint(x: 626, y: 410)); m.addLine(to: CGPoint(x: 626, y: 386)); m.addLine(to: CGPoint(x: 398, y: 386))
-    m.closeSubpath(); c.addPath(m); c.fillPath()
+    return img
+}()
+
+func drawLogo(_ c: CGContext) {
+    c.saveGState(); c.interpolationQuality = .high
+    c.draw(logoImage, in: CGRect(x: 64, y: 64, width: 896, height: 896))
+    c.restoreGState()
 }
 
 func context(_ w: Int, _ h: Int, opaque: Bool = false) -> CGContext {

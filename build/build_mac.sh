@@ -12,6 +12,8 @@ APP="$STAGE/GöyAlma Image.app"
 [[ -x "$ENGINE/sd-server" ]] || { echo "run build/build_engine_mac.sh first"; exit 1; }
 rm -rf "$STAGE"; mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
 
+mkdir -p "$ROOT/build/art"
+rsvg-convert -w 2048 -h 2048 "$ROOT/app/ui/logo.svg" -o "$ROOT/build/art/logo-2048.png"  # brew install librsvg
 swift "$ROOT/build/make_art.swift" "$ROOT/build/art" >/dev/null
 tiffutil -cathidpicheck "$ROOT/build/art/dmg-background.png" "$ROOT/build/art/dmg-background@2x.png" -out "$ROOT/build/art/dmg-background.tiff" >/dev/null
 iconutil -c icns "$ROOT/build/art/AppIcon.iconset" -o "$APP/Contents/Resources/AppIcon.icns"
